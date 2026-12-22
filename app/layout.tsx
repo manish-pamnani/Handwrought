@@ -3,6 +3,7 @@ import { Geist, Source_Serif_4, IBM_Plex_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { AuthProvider } from "@/lib/AuthContext";
 import "./globals.css";
+import  Script  from "next/script";
 
 const sans = Geist({
   variable: "--font-sans",
@@ -51,6 +52,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable} h-full antialiased`}>
+      <head>
+        <Script
+          data-website-id="dfid_ccpRFwjJnYFccVZ2anjWf"
+          data-domain="handwrought.online"
+          src="https://datafa.st/js/script.js"
+          strategy="afterInteractive"
+        />
+      </head>
       <body className="h-full">
         <AuthProvider>{children}</AuthProvider>
       </body>
